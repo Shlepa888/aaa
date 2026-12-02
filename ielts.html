@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f6fa;
+    color: #171923;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px 40px;
+}
+
+header h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+header h1 span {
+    color: #6855f5;
+}
+
+header p {
+    color: #85899a;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.calculator {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 60px rgba(30, 35, 70, 0.07);
+}
+
+.section-title {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 28px;
+}
+
+.inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 11px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 19px;
+    border: 2px solid #eceef4;
+    border-radius: 13px;
+    background: #fafbfe;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #6855f5;
+    background: white;
+    box-shadow: 0 0 0 4px #6855f51a;
+}
+
+button {
+    width: 100%;
+    padding: 19px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #6555f5, #9271ff);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #6855f544;
+}
+
+.result {
+    display: none;
+    margin-top: 30px;
+    background: #f5f2ff;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    animation: appear 0.4s ease;
+}
+
+.result.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result p {
+    color: #77718f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.overall {
+    color: #6855f5;
+    font-size: 85px;
+    font-weight: 900;
+    letter-spacing: -5px;
+    margin: 10px 0;
+}
+
+.description {
+    color: #77718f;
+    font-size: 13px;
+}
+
+.breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.score-card {
+    background: white;
+    padding: 18px 8px;
+    border-radius: 13px;
+}
+
+.score-card span {
+    display: block;
+    color: #85899a;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.score-card strong {
+    font-size: 24px;
+    color: #6855f5;
+}
+
+.reset {
+    background: #eef0f6;
+    color: #555b6c;
+    margin-top: 15px;
+}
+
+.reset:hover {
+    background: #e1e4ec;
+    box-shadow: none;
+}
+
+footer {
+    text-align: center;
+    color: #a0a3af;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding-top: 40px;
+    }
+
+    .calculator {
+        padding: 25px 18px;
+    }
+
+    .inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .breakdown {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .overall {
+        font-size: 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>IELTS <span>CALCULATOR</span></h1>
+    <p>Calculate your IELTS Overall Band Score instantly.</p>
+</header>
+
+<div class="container">
+<div class="calculator">
+
+    <h2 class="section-title">Enter your test scores</h2>
+
+    <div class="inputs">
+
+        <div class="input-group">
+            <label>LISTENING</label>
+            <input type="number" id="listening" min="0" max="9" step="0.5" placeholder="0.0 – 9.0">
+        </div>
+
+        <div class="input-group">
+            <label>READING</label>
+            <input type="number" id="reading" min="0" max="9" step="0.5" placeholder="0.0 – 9.0">
+        </div>
+
+        <div class="input-group">
+            <label>WRITING</label>
+            <input type="number" id="writing" min="0" max="9" step="0.5" placeholder="0.0 – 9.0">
+        </div>
+
+        <div class="input-group">
+            <label>SPEAKING</label>
+            <input type="number" id="speaking" min="0" max="9" step="0.5" placeholder="0.0 – 9.0">
+        </div>
+
+    </div>
+
+    <button onclick="calculate()">Calculate Overall Score</button>
+
+    <div class="result" id="result">
+
+        <p>YOUR OVERALL BAND SCORE</p>
+
+        <div class="overall" id="overall">7.0</div>
+
+        <div class="description" id="description">
+            Your IELTS result
+        </div>
+
+        <div class="breakdown">
+
+            <div class="score-card">
+                <span>LISTENING</span>
+                <strong id="l-score">-</strong>
+            </div>
+
+            <div class="score-card">
+                <span>READING</span>
+                <strong id="r-score">-</strong>
+            </div>
+
+            <div class="score-card">
+                <span>WRITING</span>
+                <strong id="w-score">-</strong>
+            </div>
+
+            <div class="score-card">
+                <span>SPEAKING</span>
+                <strong id="s-score">-</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="reset" onclick="resetCalculator()">Reset scores</button>
+
+</div>
+</div>
+
+<footer>
+    IELTS BAND SCORE CALCULATOR · 2026
+    <br><br>
+    <span style="color:#6855f5; font-weight:800; letter-spacing:1px;">
+        Crafted by Adil
+    </span>
+</footer>
+
+<script>
+
+function calculate() {
+
+    const ids = ['listening', 'reading', 'writing', 'speaking'];
+
+    const scores = ids.map(id => {
+        return document.getElementById(id).value.trim();
+    });
+
+    if (scores.some(v => v === '')) {
+        alert('Please enter all four scores.');
+        return;
+    }
+
+    const numbers = scores.map(Number);
+
+    if (numbers.some(v => !Number.isFinite(v) || v < 0 || v > 9 || v * 2 % 1 !== 0)) {
+        alert('Enter valid scores from 0 to 9 in increments of 0.5.');
+        return;
+    }
+
+    const average = numbers.reduce((a, b) => a + b, 0) / 4;
+
+    const overall = Math.round(average * 2) / 2;
+
+    document.getElementById('overall').textContent = overall.toFixed(1);
+
+    document.getElementById('l-score').textContent = numbers[0].toFixed(1);
+    document.getElementById('r-score').textContent = numbers[1].toFixed(1);
+    document.getElementById('w-score').textContent = numbers[2].toFixed(1);
+    document.getElementById('s-score').textContent = numbers[3].toFixed(1);
+
+    document.getElementById('description').textContent =
+        'Average score: ' + average.toFixed(2);
+
+    document.getElementById('result').classList.remove('show');
+
+    void document.getElementById('result').offsetWidth;
+
+    document.getElementById('result').classList.add('show');
+}
+
+function resetCalculator() {
+
+    const ids = ['listening', 'reading', 'writing', 'speaking'];
+
+    ids.forEach(id => {
+        document.getElementById(id).value = '';
+    });
+
+    document.getElementById('result').classList.remove('show');
+
+}
+
+</script>
+
+</body>
+</html>
